@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏫 學習冒險基地</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f5ff;
+  --white: #ffffff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --math: #10b981; --math-l: #d1fae5; --math-d: #065f46;
+  --eng:  #3b82f6; --eng-l:  #dbeafe; --eng-d:  #1e3a8a;
+  --chi:  #f59e0b; --chi-l:  #fef3c7; --chi-d:  #78350f;
+  --det:  #8b5cf6; --det-l:  #ede9fe; --det-d:  #4c1d95;
+  --rbl:  #ef4444; --rbl-l:  #fee2e2; --rbl-d:  #7f1d1d;
+  --radius: 20px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* Stars bg */
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%, rgba(139,92,246,0.06) 0%, transparent 60%),radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.06) 0%, transparent 60%);pointer-events:none;}
+
+/* Header */
+header{background:var(--white);border-bottom:2px solid #e5e7eb;padding:0 1.5rem;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.hdr{max-width:1100px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{display:flex;align-items:center;gap:0.6rem;}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.logo-name{font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:800;color:var(--text);}
+.logo-sub{font-size:0.65rem;color:var(--muted);font-weight:600;display:block;margin-top:-2px;}
+.grade-pills{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.grade-pill{padding:0.3rem 0.7rem;border-radius:100px;border:2px solid #e5e7eb;background:transparent;font-size:0.72rem;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:all 0.18s;color:var(--muted);}
+.grade-pill.active,.grade-pill:hover{border-color:#8b5cf6;background:#ede9fe;color:#5b21b6;}
+
+/* Main */
+main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+
+/* Hero */
+.hero{text-align:center;padding:2.5rem 1rem 2rem;}
+.hero-title{font-family:'Nunito',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;line-height:1.15;margin-bottom:0.6rem;}
+.hero-title .hi{background:linear-gradient(135deg,#8b5cf6,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:0.95rem;color:var(--muted);max-width:500px;margin:0 auto;}
+.stars{font-size:1.4rem;letter-spacing:0.1em;}
+
+/* Grade selector full */
+.grade-row{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 2.5rem;}
+.grade-big{padding:0.55rem 1.3rem;border-radius:100px;border:2.5px solid #e5e7eb;background:var(--white);font-size:0.82rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;transition:all 0.18s;color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+.grade-big.active{border-color:#8b5cf6;background:#8b5cf6;color:#fff;box-shadow:0 4px 14px rgba(139,92,246,0.35);}
+
+/* Subject section */
+.subject-section{margin-bottom:2.5rem;}
+.section-hdr{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;}
+.section-dot{width:12px;height:12px;border-radius:50%;}
+.section-title{font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;}
+.section-count{font-size:0.68rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;margin-left:auto;}
+.section-line{flex:1;height:2px;border-radius:1px;}
+
+/* Cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+
+/* Resource card */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:0.75rem;transition:all 0.22s;border:2.5px solid transparent;position:relative;overflow:hidden;}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px);}
+.card-ribbon{position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0;}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;margin-top:4px;}
+.card-emoji-wrap{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.card-badge{font-size:0.6rem;font-weight:800;font-family:'Nunito',sans-serif;padding:0.18rem 0.55rem;border-radius:100px;letter-spacing:0.04em;}
+.card-title{font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:800;line-height:1.35;}
+.card-desc{font-size:0.73rem;color:var(--muted);line-height:1.65;flex:1;}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.card-tag{font-size:0.6rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:100px;background:#f3f4f6;color:#6b7280;}
+.card-btn{display:flex;align-items:center;justify-content:center;gap:0.4rem;padding:0.6rem;border-radius:12px;font-size:0.78rem;font-weight:800;font-family:'Nunito',sans-serif;margin-top:auto;transition:all 0.18s;border:none;cursor:pointer;width:100%;}
+.card-btn span{font-size:0.9rem;}
+
+/* Level badge on card */
+.card-level{font-size:0.6rem;font-weight:800;font-family:'Nunito',sans-serif;padding:0.12rem 0.45rem;border-radius:100px;display:inline-flex;align-items:center;gap:3px;}
+
+/* MATH colors */
+.math .card-ribbon,.math .card-emoji-wrap{background:var(--math-l);}
+.math .card-badge{background:var(--math-l);color:var(--math-d);}
+.math .card-btn{background:var(--math);color:#fff;}
+.math .card-btn:hover{background:var(--math-d);}
+.math .section-dot{background:var(--math);}
+.math .section-line{background:var(--math-l);}
+.math .section-count{background:var(--math-l);color:var(--math-d);}
+.math .card:hover{border-color:var(--math);}
+.math .card-level{background:var(--math-l);color:var(--math-d);}
+
+/* ENG colors */
+.eng .card-ribbon,.eng .card-emoji-wrap{background:var(--eng-l);}
+.eng .card-badge{background:var(--eng-l);color:var(--eng-d);}
+.eng .card-btn{background:var(--eng);color:#fff;}
+.eng .card-btn:hover{background:var(--eng-d);}
+.eng .section-dot{background:var(--eng);}
+.eng .section-line{background:var(--eng-l);}
+.eng .section-count{background:var(--eng-l);color:var(--eng-d);}
+.eng .card:hover{border-color:var(--eng);}
+.eng .card-level{background:var(--eng-l);color:var(--eng-d);}
+
+/* CHI colors */
+.chi .card-ribbon,.chi .card-emoji-wrap{background:var(--chi-l);}
+.chi .card-badge{background:var(--chi-l);color:var(--chi-d);}
+.chi .card-btn{background:var(--chi);color:#fff;}
+.chi .card-btn:hover{background:var(--chi-d);}
+.chi .section-dot{background:var(--chi);}
+.chi .section-line{background:var(--chi-l);}
+.chi .section-count{background:var(--chi-l);color:var(--chi-d);}
+.chi .card:hover{border-color:var(--chi);}
+.chi .card-level{background:var(--chi-l);color:var(--chi-d);}
+
+/* DET colors */
+.det .card-ribbon,.det .card-emoji-wrap{background:var(--det-l);}
+.det .card-badge{background:var(--det-l);color:var(--det-d);}
+.det .card-btn{background:var(--det);color:#fff;}
+.det .card-btn:hover{background:var(--det-d);}
+.det .section-dot{background:var(--det);}
+.det .section-line{background:var(--det-l);}
+.det .section-count{background:var(--det-l);color:var(--det-d);}
+.det .card:hover{border-color:var(--det);}
+.det .card-level{background:var(--det-l);color:var(--det-d);}
+
+/* RBL colors */
+.rbl .card-ribbon,.rbl .card-emoji-wrap{background:var(--rbl-l);}
+.rbl .card-badge{background:var(--rbl-l);color:var(--rbl-d);}
+.rbl .card-btn{background:var(--rbl);color:#fff;}
+.rbl .card-btn:hover{background:var(--rbl-d);}
+.rbl .section-dot{background:var(--rbl);}
+.rbl .section-line{background:var(--rbl-l);}
+.rbl .section-count{background:var(--rbl-l);color:var(--rbl-d);}
+.rbl .card:hover{border-color:var(--rbl);}
+
+/* Difficulty dots */
+.diff{display:flex;gap:3px;align-items:center;}
+.diff-dot{width:7px;height:7px;border-radius:50%;}
+
+/* Hidden */
+.card.hidden-grade{display:none;}
+.subject-section.section-empty{display:none;}
+
+/* Mascot strip */
+.mascot-strip{background:linear-gradient(135deg,#8b5cf6 0%,#3b82f6 100%);border-radius:var(--radius);padding:1.5rem 1.75rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:1.25rem;color:#fff;}
+.mascot-emoji{font-size:2.5rem;flex-shrink:0;}
+.mascot-text h2{font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:0.3rem;}
+.mascot-text p{font-size:0.78rem;opacity:0.85;line-height:1.6;}
+
+/* Teacher link */
+.teacher-link{display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;color:var(--muted);text-decoration:none;border:1.5px solid #e5e7eb;border-radius:100px;padding:0.3rem 0.85rem;transition:all 0.18s;}
+.teacher-link:hover{border-color:#8b5cf6;color:#5b21b6;}
+
+@keyframes popIn{from{opacity:0;transform:scale(0.95) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.card{animation:popIn 0.35s ease both;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">🚀</div>
+      <div>
+        <div class="logo-name">學習冒險基地</div>
+        <span class="logo-sub">Learning Adventure Hub</span>
+      </div>
+    </div>
+    <a href="teacher-dashboard.html" class="teacher-link">👩‍🏫 老師入口 →</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="stars">⭐ ✨ 🌟</div>
+    <h1 class="hero-title">今天要挑戰<br><span class="hi">哪個冒險</span>呢？</h1>
+    <p class="hero-sub">選你的年級，找到適合你的學習遊戲！</p>
+  </div>
+
+  <div class="grade-row">
+    <button class="grade-big active" data-grade="all" onclick="setGrade('all',this)">🌈 全部</button>
+    <button class="grade-big" data-grade="1" onclick="setGrade('1',this)">小一</button>
+    <button class="grade-big" data-grade="2" onclick="setGrade('2',this)">小二</button>
+    <button class="grade-big" data-grade="3" onclick="setGrade('3',this)">小三</button>
+    <button class="grade-big" data-grade="4" onclick="setGrade('4',this)">小四</button>
+    <button class="grade-big" data-grade="5" onclick="setGrade('5',this)">小五</button>
+    <button class="grade-big" data-grade="6" onclick="setGrade('6',this)">小六</button>
+  </div>
+
+  <div class="mascot-strip">
+    <div class="mascot-emoji">🧙‍♀️</div>
+    <div class="mascot-text">
+      <h2>歡迎來到冒險基地！</h2>
+      <p>這裡有數學、英文、國語文遊戲，還有超難的偵探推理任務！<br>每個遊戲都有關卡，挑戰自己、打破紀錄！</p>
+    </div>
+  </div>
+
+  <!-- MATH -->
+  <div class="subject-section math" id="sec-math">
+    <div class="section-hdr">
+      <div class="section-dot"></div>
+      <div class="section-title">➕ 數學 Math</div>
+      <div class="section-line"></div>
+      <span class="section-count" id="math-count">5 個遊戲</span>
+    </div>
+    <div class="cards" id="math-cards">
+
+      <a class="card math" href="https://vocal-twilight-ad0dc6.netlify.app/" target="_blank" data-grades="1,2">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🧪</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">概念教學</span>
+            <span class="card-level">🟢 小1–2</span>
+          </div>
+        </div>
+        <div class="card-title">借位實驗室</div>
+        <div class="card-desc">用動畫看懂「退位減法」怎麼借位！最適合剛學減法的你。</div>
+        <div class="card-tags"><span class="card-tag">退位減法</span><span class="card-tag">視覺化</span><span class="card-tag">概念建立</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://vocal-twilight-ad0dc6.netlify.app/','_blank')"><span>🚀</span> 開始學習！</button>
+      </a>
+
+      <a class="card math" href="https://qian0307.github.io/addtion-subtraction-question/" target="_blank" data-grades="1,2,3">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🏁</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">計時競速</span>
+            <span class="card-level">🟢 小1–3</span>
+          </div>
+        </div>
+        <div class="card-title">加減法挑戰賽</div>
+        <div class="card-desc">100 題計時比賽！三個關卡（加法→減法→混合），看你能多快算完，可以上排行榜！</div>
+        <div class="card-tags"><span class="card-tag">加法</span><span class="card-tag">減法</span><span class="card-tag">排行榜</span><span class="card-tag">100題</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/addtion-subtraction-question/','_blank')"><span>🏆</span> 衝排行榜！</button>
+      </a>
+
+      <a class="card math" href="https://qian0307.github.io/2026-3-29/" target="_blank" data-grades="2,3,4">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">⚔️</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">RPG 冒險</span>
+            <span class="card-level">🟡 小2–4</span>
+          </div>
+        </div>
+        <div class="card-title">數學 RPG — Arithmia</div>
+        <div class="card-desc">三位數加減法打怪冒險！解開數學題攻擊敵人、升等、拯救 Arithmia 大陸！</div>
+        <div class="card-tags"><span class="card-tag">三位數</span><span class="card-tag">RPG</span><span class="card-tag">升等</span><span class="card-tag">Boss</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/2026-3-29/','_blank')"><span>⚔️</span> 去冒險！</button>
+      </a>
+
+      <a class="card math" href="https://qian0307.github.io/PrimeFactorization/" target="_blank" data-grades="3,4,5">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🔬</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">數論遊戲</span>
+            <span class="card-level">🟡 小3–5</span>
+          </div>
+        </div>
+        <div class="card-title">質因數分解遊戲</div>
+        <div class="card-desc">點選質數，把數字分解成最小的因數！連對加分，看你能連多長！</div>
+        <div class="card-tags"><span class="card-tag">質因數</span><span class="card-tag">數論</span><span class="card-tag">連鎖挑戰</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/PrimeFactorization/','_blank')"><span>🔬</span> 開始分解！</button>
+      </a>
+
+      <a class="card math" href="https://qian0307.github.io/0417math/" target="_blank" data-grades="5">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">📐</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">教學＋練習</span>
+            <span class="card-level">🔴 小5</span>
+          </div>
+        </div>
+        <div class="card-title">整數與小數的除法</div>
+        <div class="card-desc">四種除法完整教學（整除、小數除、分數化小數、小數化分數）＋ 50 題練習！</div>
+        <div class="card-tags"><span class="card-tag">除法</span><span class="card-tag">小數</span><span class="card-tag">分數</span><span class="card-tag">50題</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/0417math/','_blank')"><span>📐</span> 開始學習！</button>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="subject-section eng" id="sec-eng">
+    <div class="section-hdr">
+      <div class="section-dot"></div>
+      <div class="section-title">📘 英文 English</div>
+      <div class="section-line"></div>
+      <span class="section-count" id="eng-count">7 個遊戲</span>
+    </div>
+    <div class="cards" id="eng-cards">
+
+      <a class="card eng" href="https://qian0307.github.io/English_NunberQuestRPG/" target="_blank" data-grades="1,2,3">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🐉</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">RPG 冒險</span>
+            <span class="card-level">🟢 小1–3</span>
+          </div>
+        </div>
+        <div class="card-title">Number Quest RPG</div>
+        <div class="card-desc">5 個章節、35+ 場戰鬥！打怪學英文數字，從 1 一路到 1 億，最後挑戰邪惡女巫 NUMERAX！</div>
+        <div class="card-tags"><span class="card-tag">英文數字</span><span class="card-tag">5章節</span><span class="card-tag">Boss</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/English_NunberQuestRPG/','_blank')"><span>🐉</span> 開始冒險！</button>
+      </a>
+
+      <a class="card eng" href="https://qian0307.github.io/20260407English/" target="_blank" data-grades="1,2">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">📝</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">拼寫測驗</span>
+            <span class="card-level">🟢 小1–2</span>
+          </div>
+        </div>
+        <div class="card-title">Number to English Quiz</div>
+        <div class="card-desc">看數字，把英文拼寫出來！100 題練習，訓練你把 23 寫成 twenty-three！</div>
+        <div class="card-tags"><span class="card-tag">拼寫</span><span class="card-tag">100題</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/20260407English/','_blank')"><span>📝</span> 開始練習！</button>
+      </a>
+
+      <a class="card eng" href="https://qian0307.github.io/0414English/" target="_blank" data-grades="2,3,4,5,6">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🎧</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">多模態練習</span>
+            <span class="card-level">🟡 小2–6</span>
+          </div>
+        </div>
+        <div class="card-title">英文數字全能訓練</div>
+        <div class="card-desc">6 個難度、4 種題型（拼寫/聽寫/選擇/聽力選擇），還有自動升降級！最強的數字練習系統。</div>
+        <div class="card-tags"><span class="card-tag">6難度</span><span class="card-tag">聽寫</span><span class="card-tag">自動升級</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/0414English/','_blank')"><span>🎧</span> 開始訓練！</button>
+      </a>
+
+      <a class="card eng" href="https://qian0307.github.io/game/" target="_blank" data-grades="3,4,5">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🔦</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">密室逃脫</span>
+            <span class="card-level">🟡 小3–5</span>
+          </div>
+        </div>
+        <div class="card-title">Magic Escape 魔法圖書館</div>
+        <div class="card-desc">用手電筒探索魔法圖書館！解開 4 關英文謎題（單字/閱讀/配對/謎語）才能逃脫！</div>
+        <div class="card-tags"><span class="card-tag">英文閱讀</span><span class="card-tag">密室逃脫</span><span class="card-tag">情境</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/game/','_blank')"><span>🔦</span> 進入圖書館！</button>
+      </a>
+
+      <a class="card eng" href="https://qian0307.github.io/Escape-Room-Word-Game/" target="_blank" data-grades="4,5,6">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">👻</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">進階密室</span>
+            <span class="card-level">🔴 小4–6</span>
+          </div>
+        </div>
+        <div class="card-title">幽靈計畫 — 密室逃脫</div>
+        <div class="card-desc">最複雜的密室逃脫！有物品欄、地圖、計時器、拖曳合成，考驗你的英文和推理能力！</div>
+        <div class="card-tags"><span class="card-tag">沙盒</span><span class="card-tag">物品合成</span><span class="card-tag">高難度</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/Escape-Room-Word-Game/','_blank')"><span>👻</span> 挑戰幽靈！</button>
+      </a>
+
+      <a class="card eng" href="https://sentence-builder-production.up.railway.app/student.html" target="_blank" data-grades="4,5,6">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🧩</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">造句練習</span>
+            <span class="card-level">🔴 小4–6</span>
+          </div>
+        </div>
+        <div class="card-title">Sentence Builder — 造句挑戰</div>
+        <div class="card-desc">老師廣播一個單字，你用它造一個英文句子！全班一起比賽，看誰的句子最棒！</div>
+        <div class="card-tags"><span class="card-tag">造句</span><span class="card-tag">即時互動</span><span class="card-tag">班級活動</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://sentence-builder-production.up.railway.app/student.html','_blank')"><span>🧩</span> 開始造句！</button>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- CHINESE -->
+  <div class="subject-section chi" id="sec-chi">
+    <div class="section-hdr">
+      <div class="section-dot"></div>
+      <div class="section-title">📖 國語文 Chinese</div>
+      <div class="section-line"></div>
+      <span class="section-count" id="chi-count">5 個遊戲</span>
+    </div>
+    <div class="cards" id="chi-cards">
+
+      <a class="card chi" href="https://magic-words-pink.vercel.app/" target="_blank" data-grades="1,2">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">✨</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">識字書寫</span>
+            <span class="card-level">🟢 小1–2</span>
+          </div>
+        </div>
+        <div class="card-title">文字魔法學院</div>
+        <div class="card-desc">魔王封印了 38 個詞語！描紅、聽寫把它們解封，拯救文字精靈！</div>
+        <div class="card-tags"><span class="card-tag">描紅默寫</span><span class="card-tag">聽寫</span><span class="card-tag">38詞語</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://magic-words-pink.vercel.app/','_blank')"><span>✨</span> 解除封印！</button>
+      </a>
+
+      <a class="card chi" href="https://qian0307.github.io/20260402chinese/" target="_blank" data-grades="2,3">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🎮</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">6款遊戲</span>
+            <span class="card-level">🟢 小2–3</span>
+          </div>
+        </div>
+        <div class="card-title">小二國文遊戲樂園</div>
+        <div class="card-desc">6 種遊戲：閃卡、注音拼拼樂、字詞賓果、故事拼圖、是非判斷、選擇冒險！</div>
+        <div class="card-tags"><span class="card-tag">閃卡</span><span class="card-tag">賓果</span><span class="card-tag">故事排序</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/20260402chinese/','_blank')"><span>🎮</span> 開始玩！</button>
+      </a>
+
+      <a class="card chi" href="https://qian0307.github.io/20260409chinese/" target="_blank" data-grades="2,3">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🔤</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">165題</span>
+            <span class="card-level">🟢 小2–3</span>
+          </div>
+        </div>
+        <div class="card-title">小二國文語詞練習</div>
+        <div class="card-desc">165 題！練拼字、填空、量詞、反義詞、注音拼讀，5 個模組全包！</div>
+        <div class="card-tags"><span class="card-tag">量詞</span><span class="card-tag">反義詞</span><span class="card-tag">注音</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/20260409chinese/','_blank')"><span>🔤</span> 開始練習！</button>
+      </a>
+
+      <a class="card chi" href="https://qian0307.github.io/-/" target="_blank" data-grades="3,4">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">📜</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">成語故事</span>
+            <span class="card-level">🟡 小3–4</span>
+          </div>
+        </div>
+        <div class="card-title">成語解鎖任務</div>
+        <div class="card-desc">閱讀成語故事，回答問題才能解鎖下一段！最後要用自己的話寫出故事摘要！</div>
+        <div class="card-tags"><span class="card-tag">成語</span><span class="card-tag">閱讀解鎖</span><span class="card-tag">摘要寫作</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/-/','_blank')"><span>📜</span> 解鎖故事！</button>
+      </a>
+
+      <a class="card chi" href="https://chinese-reading-app-five.vercel.app/" target="_blank" data-grades="3,4,5">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">📖</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">閱讀理解</span>
+            <span class="card-level">🟡 小3–5</span>
+          </div>
+        </div>
+        <div class="card-title">閱讀小天才</div>
+        <div class="card-desc">國語文閱讀理解互動平台，訓練你快速抓重點、讀懂文章！</div>
+        <div class="card-tags"><span class="card-tag">閱讀理解</span><span class="card-tag">語文素養</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://chinese-reading-app-five.vercel.app/','_blank')"><span>📖</span> 開始閱讀！</button>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- DETECTIVE -->
+  <div class="subject-section det" id="sec-det">
+    <div class="section-hdr">
+      <div class="section-dot"></div>
+      <div class="section-title">🕵️ 偵探推理 Detective</div>
+      <div class="section-line"></div>
+      <span class="section-count" id="det-count">2 個任務</span>
+    </div>
+    <div class="cards" id="det-cards">
+
+      <a class="card det" href="https://qian0307.github.io/0507story/" target="_blank" data-grades="5,6">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">🏆</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">案件 #005</span>
+            <span class="card-level">🔴 小5–6</span>
+          </div>
+        </div>
+        <div class="card-title">陽光小學偵探社：消失的獎盃</div>
+        <div class="card-desc">運動會冠軍獎盃不翼而飛！解鎖 10 條線索、調查 3 名嫌疑人，寫出你的裁決報告！需要邏輯推理＋時間計算。</div>
+        <div class="card-tags"><span class="card-tag">推理</span><span class="card-tag">邏輯</span><span class="card-tag">時間計算</span><span class="card-tag">論證寫作</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('https://qian0307.github.io/0507story/','_blank')"><span>🕵️</span> 開始調查！</button>
+      </a>
+
+      <a class="card det" href="detective-case006.html" target="_blank" data-grades="5,6">
+        <div class="card-ribbon"></div>
+        <div class="card-top">
+          <div class="card-emoji-wrap">📚</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="card-badge">案件 #006 🆕</span>
+            <span class="card-level">🔴 小5–6</span>
+          </div>
+        </div>
+        <div class="card-title">陽光小學偵探社：圖書館的密碼</div>
+        <div class="card-desc">圖書館珍藏的古老手稿消失了！新案件需要你破解密碼、分析閱讀記錄，找出藏書的人！</div>
+        <div class="card-tags"><span class="card-tag">密碼推理</span><span class="card-tag">閱讀分析</span><span class="card-tag">跨科</span><span class="card-tag">新案件</span></div>
+        <button class="card-btn" onclick="event.preventDefault();window.open('detective-case006.html','_blank')"><span>📚</span> 新案件！</button>
+      </a>
+
+    </div>
+  </div>
+
+</main>
+
+<script>
+let activeGrade = 'all';
+
+function setGrade(g, btn) {
+  activeGrade = g;
+  document.querySelectorAll('.grade-big').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterCards();
+}
+
+function filterCards() {
+  const sections = ['math','eng','chi','det'];
+  sections.forEach(sec => {
+    const cards = document.querySelectorAll(`#${sec}-cards .card`);
+    let vis = 0;
+    cards.forEach(c => {
+      const grades = c.dataset.grades ? c.dataset.grades.split(',') : [];
+      const show = activeGrade === 'all' || grades.includes(activeGrade);
+      c.classList.toggle('hidden-grade', !show);
+      if (show) vis++;
+    });
+    document.getElementById(`${sec}-count`).textContent = vis + ' 個遊戲';
+    const section = document.getElementById(`sec-${sec}`);
+    if (section) section.classList.toggle('section-empty', vis === 0);
+  });
+}
+</script>
+</body>
+</html>
